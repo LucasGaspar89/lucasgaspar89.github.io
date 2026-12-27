@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucas Gaspar</title>
+<meta name="claude:search" content="Portfólio de um estrategista de marca e comunicação. Abre com uma frase de apresentação sobre uma parede com as capas de dezenove cases, em fotos e frames de campanha, do mais recente ao mais antigo. Cada case abre em uma janela com vídeo, desafio, ideia, resultado, papel e galeria. Depois vêm trajetória e um texto pessoal bem-humorado.">
+<meta name="description" content="Lucas Gaspar, estrategista de marca e comunicação. Cases de Futuro Estimulante, TIM, Onfly, Rider, Mizuno, Ambev, Oi e Bob's.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--ink:#f4f4f4;--soft:#a6a6a6;--pill:rgb(62 62 62/.78);--rule:#2e2e2e;--m:clamp(16px,1.9vw,30px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.4 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-weight:500}a{color:inherit}button{font:inherit;letter-spacing:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:0;border-radius:10px;background:var(--pill);backdrop-filter:blur(14px);font-size:15px;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.big{font-size:clamp(27px,3vw,50px);line-height:1.06;letter-spacing:-.04em;font-weight:500;text-wrap:pretty}
+</style>
+</head>
+<body>
+<canvas id="fundo" aria-hidden="true"></canvas>
+<style>
+#fundo{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+nav{position:fixed;z-index:5;inset:var(--m) var(--m) auto;display:flex;justify-content:space-between;pointer-events:none}nav a,nav button{pointer-events:auto}nav div{display:flex;gap:6px}
+.hero h1{padding:calc(var(--m) + 84px) var(--m) clamp(56px,8vw,130px);max-width:28em}
+#wall{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));grid-auto-rows:calc((100vw - 2*var(--m))*.25);gap:8px;padding:0 var(--m)}
+/* linhas: 3, 4, 3, Ambev com 4, Oi e Bob's com 5 */
+.card{grid-column:span 15;position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--rule);text-align:left;cursor:pointer}
+.card:nth-child(1){grid-column:span 30}.card:nth-child(n+8):nth-child(-n+10){grid-column:span 20}.card:nth-last-child(-n+5){grid-column:span 12}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card .nm{position:absolute;inset:auto 0 0;padding:72px 14px 13px;color:#fff;font-size:15px;line-height:1.25;background:linear-gradient(transparent,rgb(0 0 0/.8))}.card b{display:block;font-weight:500}
+.win{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1;white-space:nowrap}.win svg{width:17px;height:17px;flex:none}
+.card .win{margin:0 0 9px -2px;padding:7px 10px 7px 8px;border-radius:8px;background:#fff;color:#000}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* destaque: a capa sob o mouse avança, ganha contorno e brilho na própria cor e uma luz que segue o cursor */
+.card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),rgb(255 255 255/.2),transparent 70%)}
+@media(hover:hover){.card:hover{z-index:2;transform:scale(1.035);box-shadow:0 0 0 2px rgb(var(--tom,255 255 255)),0 14px 70px 4px rgb(var(--tom,255 255 255)/.42)}.card:hover::after{opacity:1}.card:hover img{transform:scale(1.05)}}
+@media(max-width:700px){#wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc((100vw - 2*var(--m))*.62);gap:6px}#wall .card{grid-column:span 1}#wall .card:nth-child(1),#wall .card:nth-child(8),#wall .card:nth-last-child(5){grid-column:span 2}.card .nm{font-size:13px;padding:48px 10px 10px}}
+</style>
+<nav aria-label="Principal"><a class="pill" href="#topo">Lucas Gaspar</a><div><a class="pill" href="#wall">Cases</a><a class="pill" href="#sobre">Sobre</a><a class="pill" href="#contato">Contato</a></div></nav>
+<header class="hero" id="topo">
+<h1 class="big">Desenvolvo estratégias de marca e comunicação com base em cultura e comportamento, trazendo para a estratégia as melhores práticas de eficácia criativa.</h1>
+<div id="wall" role="group" aria-label="Cases"></div>
+</header>
+<style>
+section{padding:clamp(64px,9vw,150px) var(--m) 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 4vw}
+.two h2,.lbl{font-size:17px}
+.two .big{max-width:25em}.two .big+.big{margin-top:.8em}
+.linha{display:flex;align-items:center;gap:4px 22px;border-top:1px solid var(--rule);transition:opacity .3s,padding .45s cubic-bezier(.2,.7,.2,1);font-size:clamp(19px,2.1vw,34px);line-height:1.12;letter-spacing:-.03em;padding:15px 0;text-decoration:none}
+.linha time{margin-left:auto;font-size:15px;letter-spacing:-.01em;color:var(--soft);text-align:right;flex:none}.linha b{font-weight:500}.linha em{font-style:normal;color:var(--soft)}.linha .win{color:var(--soft);letter-spacing:-.01em}
+.jobs .linha{min-height:86px}.mini{display:flex;gap:6px}.mini a{display:block;width:46px;height:57px;border-radius:6px;overflow:hidden;background:var(--rule)}.mini img{display:block;width:100%;height:100%;object-fit:cover}
+@media(hover:hover){
+.lista:has(.linha:hover) .linha:not(:hover){opacity:.3}.linha:hover{padding-left:16px}
+.mini a{opacity:0;transform:translateX(-14px) scale(.9);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*45ms)}.linha:hover .mini a,.linha:focus-within .mini a{opacity:1;transform:none}.mini a:hover{transform:scale(1.12);transition-delay:0s}
+}
+@media(max-width:700px){.linha{flex-wrap:wrap}.jobs .linha{min-height:0}.jobs .mini{order:3;width:100%;padding-top:6px}.mini a{width:44px;height:55px}}
+.big a{text-decoration-thickness:.05em;text-underline-offset:.14em;overflow-wrap:anywhere}.more{margin-top:26px}
+footer{padding:clamp(64px,9vw,150px) var(--m) var(--m);display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end;font-size:15px;color:var(--soft)}footer .pill{color:var(--ink)}footer .pill:hover{color:var(--bg)}
+@media(max-width:480px){nav a.pill{padding:0 10px;font-size:14px}nav div{gap:4px}}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<main>
+<section id="trajetoria" class="two"><h2>Trajetória</h2><div>
+<ul class="jobs lista" id="jobs"></ul>
+</div></section>
+<section id="sobre" class="two"><h2>Sobre</h2><div>
+<p class="big">Viciado em esporte, política e fofoca inútil de pseudofamosos. Jogador amador de tênis e organizador do Ruimbledom, campeonato dedicado a tenistas ruins.</p>
+<p class="big">Corredor de pace tartaruga e nado 1.000 metros em um tempo bom para quem tem o dobro da minha idade.</p>
+<p class="big">Tenho dois filhos, um cachorro e divido a vida com uma maratonista que desenha belas roupas.</p>
+</div></section>
+</main>
+<section id="contato" class="two"><h2>Contato</h2><div><p class="big"><a href="mailto:lucas.gaspar@me.com">lucas.gaspar@me.com</a></p><p class="more"><a class="pill" href="https://www.linkedin.com/in/lucasgasparplan/">LinkedIn</a></p></div></section>
+<footer>Os prêmios citados são dos cases e das equipes que os criaram.</footer>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.wrap{padding:var(--m) var(--m) 96px}
+.media{position:relative;width:100%;height:min(56.25vw,78dvh);border-radius:14px;background:#000;overflow:hidden}
+.media iframe,.media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.media.alto{height:78dvh;background:#2f70ab}.media video{display:block;width:100%;height:100%;object-fit:contain}
+.media a{position:absolute;left:14px;bottom:14px;background:#fff;color:#000}.media a:hover{background:#000;color:#fff}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 4vw;padding:28px 0 clamp(36px,5vw,72px)}
+.info h2 span{display:block;color:var(--soft)}
+.info dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 4vw}.info dt{color:var(--soft);font-size:15px}.info dd{margin:3px 0 0;max-width:38em}
+.gal{columns:2;column-gap:10px}.gal img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:10px;break-inside:avoid;background:var(--rule)}.gal.um{columns:1;max-width:1280px}
+.media{background-size:cover;background-position:center}.media iframe{opacity:0;transition:opacity .5s}.media iframe.ok{opacity:1}
+#fim{position:relative;display:block;width:100%;height:min(46vw,56dvh);margin-top:clamp(40px,6vw,90px);padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--rule);text-align:left;cursor:pointer}
+#fim i{position:absolute;inset:0}#fim img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}#fim:hover img{transform:scale(1.03)}
+#fim span{position:absolute;inset:auto 0 0;padding:120px 26px 24px;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.82))}#fim small{display:block;font-size:15px;letter-spacing:-.01em;font-weight:400;margin-bottom:6px}
+.conta{pointer-events:none;color:var(--soft)}
+::view-transition-group(capa){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.8,.2,1);border-radius:14px;overflow:clip}
+::view-transition-old(capa),::view-transition-new(capa){width:100%;height:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+[data-dir="1"]::view-transition-old(root){animation:sai .28s both ease-in}[data-dir="1"]::view-transition-new(root){animation:entra .45s .12s both cubic-bezier(.2,.7,.2,1)}
+[data-dir="-1"]::view-transition-old(root){--d:-1;animation:sai .28s both ease-in}[data-dir="-1"]::view-transition-new(root){--d:-1;animation:entra .45s .12s both cubic-bezier(.2,.7,.2,1)}
+@keyframes sai{to{opacity:0;transform:translateX(calc(var(--d,1)*-56px))}}@keyframes entra{from{opacity:0;transform:translateX(calc(var(--d,1)*56px))}}
+.bar{position:fixed;z-index:3;right:var(--m);bottom:var(--m);display:flex;gap:6px}
+@media(max-width:480px){.bar{left:var(--m)}.bar .pill{flex:1;justify-content:center;padding:0 8px}}
+@media(max-width:760px){#fim{height:62vw}#fim span{padding:80px 16px 16px}.media{height:auto;aspect-ratio:4/3}.media.v{aspect-ratio:16/9}.media.alto{height:auto;aspect-ratio:9/16}.info,.info dl{grid-template-columns:1fr}.gal{columns:1}}
+</style>
+<dialog id="pop" aria-labelledby="pt"><div class="wrap"><div class="media" id="media"></div><div class="info" id="txt"></div><div class="gal" id="gal"></div><button id="fim"></button></div><div class="bar"><span class="pill conta" id="conta"></span><button class="pill" id="prev">Anterior</button><button class="pill" id="next">Próximo</button><button class="pill" id="close">Fechar</button></div></dialog>
+<script>
+{
+/* Fotos: troque os arquivos em fotos/ mantendo os nomes (ex.: fotos/vuse-capa.jpg, fotos/vuse-1.jpg).
+   Se mudar a quantidade de imagens de um case, ajuste o número em QTD.
+   Para usar um vídeo curto como capa: CAPA_VIDEO.fe="fotos/fe.mp4" */
+const QTD={fe: 4, onfly2: 3, vuse: 1, r10: 4, onfly1: 3, rpower: 4, vpt: 3, mizuno: 4, blockpin: 3, xip: 1, bbb: 2, bora: 3, stella: 3, copa: 2, look: 3, spaten: 4, dupla: 3, ultra: 2, relaxa: 3},CAPA_VIDEO={},VIDEO={mizuno:"fotos/mizuno.mp4"},LARGA=["fe","bbb"],PREMIO={blockpin:"Effie + FIAP",stella:"Cannes + Effie",look:"Effie Brasil",spaten:"Effie Brasil",bbb:"Lusófonos"};
+const win=id=>PREMIO[id]?`<span class="win"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 13.6 7 22l5-2.8L17 22l-1.5-8.4"/><circle cx="12" cy="8.5" r="6.2"/><path d="m12 5.4.95 1.95 2.1.3-1.5 1.5.35 2.1L12 10.25l-1.9 1 .35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke="none"/></svg>${PREMIO[id]}</span>`:"";
+const RA="com a Rastro",E="Liderei a estratégia de comunicação";
+const C=[
+["fe","futuro-estimulante","Futuro Estimulante","Uma marca do zero","2026","kHLqiUMZquM","Os estímulos estão em toda parte, do café ao relógio que mede o sono. Mas a conversa sobre eles vive entre o hype e o alarme.","Uma marca editorial que explica em vez de recomendar, com site, perfil, campanha e websérie apresentada por Ronaldo Lemos.","Mais de 18 mil seguidores nas primeiras onze semanas.","Co-liderei o projeto e uma equipe de 7 a 15 pessoas, com gestão direta de estratégia, mídia e dados.","",[["Websérie no YouTube","https://www.youtube.com/watch?v=eWffMqu_4Jo"]]],
+["onfly2","onfly-heroi","Onfly","Aquela que trouxe a Onfly","2026","wMQHLTXoKbc","Depois de se apresentar ao país, a marca precisava virar assunto dentro das empresas.","O melhor vendedor da plataforma é quem viaja com ela. No filme, a funcionária que trouxe a Onfly vira lenda no escritório.","",E+", "+RA+".","",[["Vox News","https://voxnews.com.br/onfly-transforma-colaborador-em-heroi-corporativo/"]]],
+["vuse","vuse","Vuse","Da construção à liderança","2025 e 2026","","Construir uma marca global em um mercado novo e disputado, o Chile, dentro das regras de uma categoria para adultos.","Quase dois anos de consistência: menos campanhas soltas, mais construção de significado.","Marca mais vendida da categoria no Chile em 2025, segundo a Euromonitor.","Liderei a estratégia da marca pelo Estúdio Vapor.","",[["Diario Financiero","https://www.df.cl/senal-df/el-deal/quien-es-quien-tras-el-boom-de-los-vapeadores-en-chile"]]],
+["r10","rider-ronaldinho","Rider","Rider + Ronaldinho Gaúcho","2025","aXMcKqWgdqY","Levar uma lenda do futebol para o chinelo sem depender da nostalgia.","\"Quem tem história no pé, vive o rolê que quiser.\" O rei dos rolês aleatórios assina o calçado oficial do rolê.","A parceria ganhou uma segunda coleção em 2026.",E+", "+RA+".","",[["MKT Esportivo","https://www.mktesportivo.com/2025/09/rider-anuncia-collab-inedita-com-ronaldinho-gaucho/"]]],
+["onfly1","onfly","Onfly","Viagem a trabalho não precisa dar trabalho","2025","wDJbu3FUMBo","Fazer uma empresa B2B falar com o Brasil inteiro.","Organizar viagem corporativa é um jogo em que ninguém se diverte. Os perrengues viraram brincadeiras de criança, com Ingrid Guimarães.","Primeira campanha nacional da marca.",E+", "+RA+".","",[["Ficha técnica","https://nossomeio.com.br/agencia-rastro-traz-ingrid-guimaraes-em-nova-campanha-da-onfly/"]]],
+["rpower","rider-r-power","Rider","R Power, com MC Hariel","2025","tAnDLscqXXE","Lançar um chinelo de dedo para quem só pensa em sneaker.","\"A revolução dos seus passos\": a presença do tênis com a leveza do chinelo, no ritmo de MC Hariel.","",E+", "+RA+".","",[["Marcas pelo Mundo","https://marcaspelomundo.com.br/anunciantes/rider-e-mc-hariel-se-unem-mais-uma-vez-para-o-lancamento-do-rider-r-power/"]]],
+["vpt","tim-voce-pode-tudo","TIM","Você Pode Tudo","2025","mz_tocaTVZs","Falar de 5G sem falar de tecnologia.","A conexão vale pelo que cada um faz com ela: aprender, dançar, criar. \"Você Pode Tudo\", com IZA e Ivete Sangalo.","Virou plataforma de marca e seguiu em outras campanhas.",E+", na BETC Havas.","",[["Propmark","https://propmark.com.br/anunciantes/no-dia-dos-namorados-tim-da-sequencia-a-campanha-voce-pode-tudo/"]]],
+["mizuno","mizuno-am-sessions","Mizuno","AM Sessions","2025","","Dar à Mizuno Sportstyle um lugar na cultura urbana, para além da corrida.","\"Coffee meets music\": uma festa à luz do dia na Listening Store, com DJs, moda, arte, cafezinho e drinks de baixo teor alcoólico.","Ganhou uma segunda edição três meses depois.",E+", com a Hood.","",[["Marcas Mais","https://marcasmais.com.br/minforma/noticias/marketing/mizuno-realiza-primeira-edicao-da-am-sessions-em-sua-loja-conceito-em-sp/"]]],
+["blockpin","tim-block-pin","TIM","Block Pin","2025","8a2Wd_948T4","Ser útil em um festival, e não só mais um logo no palco.","No meio da multidão, o medo de perder o celular atrapalha a festa. O pin bloqueia a tela quando o aparelho se afasta do dono.","68,5 milhões de impressões, segundo a agência.",E+", na BETC Havas.","Prata no Effie Brasil, Ouro em Inovação no FIAP e Bronze em Relações Públicas no Clube de Criação, todos em 2025. Finalista no El Ojo e campanha da semana na Contagious.",[["Contagious","https://contagious.com/news-and-views/campaign-of-the-week-tim-telecom-protects-festival-goers-with-smart-security-keeping-phones-safe-from-theft"],["Effie","https://www.meioemensagem.com.br/effie/vencedores/2025"],["FIAP","https://www.merca20.com/fiap-2025-innovaciones-creativas-iberoamerica/"],["Clube de Criação","https://www.latinspots.com/noticia/ganadores-festival-del-clube-de-criao-2025/93758"]]],
+["xip","tim-pre-xip","TIM","Pré XIP","2024","kplheI5aEc8","Tirar o pré-pago do piloto automático.","Um pré que devolve Pix na recarga merece uma estreia à altura: Ivete Sangalo chega para dividir a cena com IZA.","",E+", na BETC Havas.","",[["ABC da Comunicação","https://www.abcdacomunicacao.com.br/ivete-sangalo-estrela-nova-campanha-da-tim-e-se-junta-ao-time-de-embaixadores-da-marca/"]]],
+["stella","stella-uncomfortable-food","Stella Artois","Uncomfortable Food","2022","nZR92mTZQto","Falar de equidade de gênero na gastronomia sem fazer mais um manifesto.","Os desconfortos vividos pelas chefs viraram pratos, servidos em um circuito nacional.","Mais de 25 restaurantes em seis cidades.","Participei da avaliação e do desenvolvimento do projeto com o time da marca, na Ambev.","Bronze em PR no Cannes Lions 2023 e duas Pratas no Effie Brasil 2023.",[["Cannes Lions","https://www.lovethework.com/work-awards/entries/685037"],["Effie","https://www.meioemensagem.com.br/effie/vencedores/2023"]]],
+["copa","budweiser-copa","Budweiser","Copa do Catar","2022","ZjX5FQOjSaI","Traduzir uma campanha global para o país que se acha dono da Copa.","Adaptar a plataforma mundial da marca ao jeito brasileiro de torcer.","","Participei da concepção da estratégia de regionalização, com a agência Africa e o time da marca, na Ambev."],
+["look","brahma-look-cremoso","Brahma","Look Cremoso","2021","2TPasbb-wRw","Levar a cremosidade da Brahma para fora do copo.","Branco em cima, dourado embaixo: a cerveja virou look de Ano Novo.","","Participei da avaliação e do desenvolvimento do projeto com o time da marca, na Ambev.","A plataforma Brahmosidade, da qual o Look Cremoso faz parte, ganhou Ouro em Revitalização de Marca no Effie Brasil 2023.",[["GKPB","https://gkpb.com.br/80203/brahma-look-cremoso-ano-novo/"],["Effie","https://www.meioemensagem.com.br/effie/vencedores/2023"]]],
+["spaten","spaten","Spaten","Lançamento no Brasil","2021","jZAhzyUVWT4","Apresentar ao Brasil uma cerveja alemã com mais de 600 anos.","Fazer da história o argumento de venda: uma das primeiras puro malte do mundo finalmente chegou.","Vendas 400% maiores entre o lançamento e o início de 2024, segundo a Exame.","Colaborei nos fundamentos da marca para o Brasil e na campanha de lançamento, na Ambev.","O case de longo prazo \"Construindo uma marca forte de cerveja\" ganhou Bronze no Effie Brasil 2025.",[["Exame","https://exame.com/insight/com-perda-de-volume-e-share-ambev-aumenta-aposta-em-spaten-corona-e-original/p"],["Effie","https://www.meioemensagem.com.br/effie/vencedores/2025"]]],
+["bbb","oi-fibra-bbb","Oi Fibra","BBB 24","2024","jJnfas4UuVQ","Entrar na casa mais vigiada do Brasil sem ser só um logo na parede.","\"Com Oi Fibra, quem tá na casa quer ficar.\" A internet oficial do programa entrou nas provas, no cinema e nas conversas em tempo real.","Vendas digitais mais de 33% acima do trimestre anterior.",E+", no Grupo Dreamers.","A Casa Oi Fibra, ativação do patrocínio criada pela Binder, ganhou Prata no Prêmio Lusófonos da Criatividade 2024.",[["Teletime","https://teletime.com.br/08/05/2024/oi-relata-alta-na-venda-em-canais-digitais-apos-patrocinio-no-bbb/"],["Prêmio Lusófonos","https://www.premioslusofonos.com/vencedores-1%C2%BA-quadrimestre"]]],
+["bora","oi-fibra-bora-bora","Oi Fibra","Bora Bora","2023","RZ2ak8BczQk","Fazer a internet de casa parecer diversão, e não mais uma conta.","Um universo onde a fibra leva a casa inteira para dentro de jogos, séries e filmes, com Whindersson Nunes.","O conceito ganhou nova fase meses depois.",E+", no Grupo Dreamers.","",[["ABC da Comunicação","https://www.abcdacomunicacao.com.br/oi-lanca-a-plataforma-de-comunicacao-bora-bora-que-reforca-a-oi-fibra-como-a-melhor-experiencia-de-internet/"]]],
+["ultra","oi-ultragigue-se","Oi","Ultragigue-se","2019","1JhFKCStwk8","Mostrar o tamanho de 50 GB para quem vive contando dados.","Quando a internet deixa de ser preocupação, ela vira verbo: \"Ultragigue-se\".","","Participei do planejamento, na NBS."],
+["dupla","dupla-bobs","Bob's","Dupla Bob's","2019","s-PKB2S2Vew","Anunciar uma promoção sem só gritar o preço.","Sanduíche com milk-shake ou com refri? A escolha virou um drama digno de novela.","","Participei do planejamento, na NBS.","",[["Ficha técnica","https://www.cidademarketing.com.br/marketing/2019/07/20/bobs-estreia-campanha-para-divulgar-promocao-de-sanduiche-mais-uma-bebida/"]]],
+["relaxa","relaxa-e-bobs","Bob's","Relaxa e Bob's","2018","m4-s6Inkn1g","Dar ao Bob's um lugar próprio em uma categoria de gigantes.","A rede que nunca seguiu o padrão virou o lugar de quem também não segue. O conceito nasceu de um ano de pesquisa.","","Participei do planejamento, na NBS.","",[["B9","https://www.b9.com.br/100316/novo-posicionamento-do-bobs-convida-todos-a-nao-se-importarem-com-padroes/"]]]
+];
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion:reduce)").matches,wall=$("wall"),pop=$("pop");
+const capa=(id,i)=>CAPA_VIDEO[id]&&!still?`<video src="${CAPA_VIDEO[id]}" muted loop autoplay playsinline></video>`:`<img src="fotos/${id}-${LARGA.includes(id)?1:"capa"}.jpg" alt=""${i>9?' loading="lazy"':""}>`;
+wall.innerHTML=C.map((k,i)=>`<button class="card" data-s="${k[1]}" aria-haspopup="dialog">${capa(k[0],i)}<span class="nm">${win(k[0])}<b>${k[2]}</b>${k[3]}</span></button>`).join("");
+/* lugares: nome, período e cases feitos lá */
+const LUGARES=[["Estúdio Vapor","2025 a 2026",["fe","vuse"]],["BETC Havas","2024 a 2025",["vpt","blockpin","xip"]],["Grupo Dreamers","2022 a 2024",["bbb","bora"]],["Ambev","2021 a 2022",["stella","copa","look","spaten"]],["Rastro","2015 a 2018, 2020 a 2021",[]],["NBS","2018 a 2020",["ultra","dupla","relaxa"]],["OgilvyAction","2013 a 2015",[]],["WMcCann","2011 a 2012",[]]];
+const caso=id=>C.find(k=>k[0]==id);
+$("jobs").innerHTML=LUGARES.map(l=>`<li class="linha"><b>${l[0]}</b>${l[2].length?`<span class="mini">${l[2].map((id,i)=>`<a href="#${caso(id)[1]}" data-id="${id}" style="--i:${i}" aria-label="${caso(id)[2]}, ${caso(id)[3]}"><img src="fotos/${id}-capa.jpg" alt="" loading="lazy"></a>`).join("")}</span>`:""}<time>${l[1]}</time></li>`).join("");
+const embed=window.self===window.top&&location.protocol!="file:";let at=-1;
+function show(i){at=i;const [id,,b,t,y,v,de,idea,res,role,aw,src]=C[i],s=(h,x)=>x?`<div><dt>${h}</dt><dd>${x}</dd></div>`:"",n=QTD[id];
+ const loc=VIDEO[id];$("media").className="media"+(loc?" alto":v&&embed?" v":"");
+ $("media").style.backgroundImage=v&&embed&&!loc?`url(fotos/${id}-1.jpg)`:"";
+ $("media").innerHTML=loc?`<video src="${loc}" poster="fotos/${id}-poster.jpg" controls playsinline preload="metadata" aria-label="Vídeo: ${b}, ${t}"></video>`:v&&embed?`<iframe src="https://www.youtube-nocookie.com/embed/${v}?rel=0" title="Vídeo: ${b}, ${t}" allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen onload="this.className='ok'"></iframe>`:`<img src="fotos/${id}-1.jpg" alt="">`+(v?`<a class="pill" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Assistir ao vídeo</a>`:"");
+ $("txt").innerHTML=`<h2 class="big" id="pt">${b}<span>${t}, ${y}</span></h2><dl>${s("Desafio",de)}${s("Ideia",idea)}${s("Resultado",res)}${s("Meu papel",role)}${s("Reconhecimento do case",aw)}${src?s("Saiba mais",src.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join(", ")):""}</dl>`;
+ const a=loc||v&&embed?1:2,g=[];for(let j=a;j<=n;j++)g.push(`<img src="fotos/${id}-${j}.jpg" alt="${b}, imagem ${j}" loading="lazy">`);
+ $("gal").className="gal"+(g.length<2?" um":"");$("gal").innerHTML=g.join("");
+ const nx=C[(i+1)%C.length];$("fim").innerHTML=`<i><img src="fotos/${nx[0]}-1.jpg" alt=""></i><span class="big"><small>Próximo case</small>${nx[2]}<br>${nx[3]}</span>`;$("conta").textContent=`${i+1} de ${C.length}`;
+ if(!pop.open)pop.showModal();pop.scrollTop=0;document.documentElement.style.overflow="hidden"}
+/* navegação: a capa cresce até virar o case e volta para a parede ao fechar */
+const url=(h,novo)=>{try{history[novo?"pushState":"replaceState"](null,"",h||location.pathname+location.search)}catch{}};
+function troca(muda,sai,entra,dir){
+ if(still||!document.startViewTransition)return muda();
+ const e0=sai&&sai();if(e0)e0.style.viewTransitionName="capa";if(dir)raiz.dataset.dir=dir;let e1;
+ const t=document.startViewTransition(()=>{if(e0)e0.style.viewTransitionName="";muda();e1=entra&&entra();if(e1)e1.style.viewTransitionName="capa"});
+ t.finished.finally(()=>{if(e1)e1.style.viewTransitionName="";delete raiz.dataset.dir})}
+const raiz=document.documentElement,media=()=>$("media"),visivel=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width?e:null};
+let daParede=false;
+const abre=(slug,el)=>{const i=C.findIndex(k=>k[1]==slug);if(i<0)return;daParede=el&&el.classList.contains("card");url("#"+slug,!pop.open);troca(()=>show(i),()=>el,media)};
+const step=d=>{const i=(at+d+C.length)%C.length;url("#"+C[i][1]);troca(()=>show(i),null,null,String(d))};
+const some=()=>{pop.close();$("media").innerHTML="";raiz.style.overflow=""};
+const fecha=()=>{if(!pop.open)return;url();const c=wall.children[at];troca(()=>{some();if(daParede)c.scrollIntoView({block:"nearest",behavior:"instant"})},()=>pop.scrollTop<innerHeight*.7?$("media"):null,()=>daParede?visivel(c):null)};
+const route=()=>{const i=C.findIndex(k=>"#"+k[1]==location.hash);if(i>=0){if(i!=at||!pop.open)show(i)}else if(pop.open)some()};
+document.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)return abre(c.dataset.s,c);const a=e.target.closest(".lista a");if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();abre(a.hash.slice(1),a.querySelector("img"))}});
+$("next").onclick=()=>step(1);$("prev").onclick=()=>step(-1);$("close").onclick=fecha;
+$("fim").onclick=()=>{const i=(at+1)%C.length;url("#"+C[i][1]);troca(()=>show(i),()=>$("fim").querySelector("i"),media)};
+pop.oncancel=e=>{e.preventDefault();fecha()};
+pop.onkeydown=e=>{if(e.target.tagName=="VIDEO")return;if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)};
+let tx=0,ty=0;pop.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+pop.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(e.target.tagName!="VIDEO"&&Math.abs(dx)>70&&Math.abs(dy)<45)step(dx<0?1:-1)});
+addEventListener("popstate",route);addEventListener("hashchange",route);
+/* fundo: seda em movimento, que pega a cor do case sob o mouse */
+const TOM={fe:[1,0.77,0.65],onfly2:[0.57,0.85,1],vuse:[0.88,0.6,1],r10:[1,0.85,0.65],onfly1:[0.65,0.98,1],rpower:[1,0.68,0.65],vpt:[0.44,0.67,1],mizuno:[0.38,0.7,1],blockpin:[0.25,0.37,1],xip:[1,0.69,0.65],stella:[1,0.56,0.21],copa:[1,0.68,0.65],look:[1,0.62,0.34],spaten:[1,0.62,0.36],bbb:[0.3,1,0.34],bora:[1,0.96,0.21],ultra:[1,0.8,0.26],dupla:[1,0.57,0.26],relaxa:[0.73,1,0.65]};let cor=[.62,.64,.68],quer=cor;const neutro=cor;
+[...wall.children].forEach((c,i)=>c.style.setProperty("--tom",TOM[C[i][0]].map(v=>Math.round(v*255)).join(" ")));
+wall.onpointermove=e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-r.left)/r.width*100+"%");c.style.setProperty("--y",(e.clientY-r.top)/r.height*100+"%")};
+document.addEventListener("pointerover",e=>{if(e.pointerType!="mouse")return;const c=e.target.closest(".card"),a=e.target.closest(".lista a");quer=c?TOM[C.find(k=>k[1]==c.dataset.s)[0]]:a?TOM[a.dataset.id]:neutro});
+(()=>{const cv=$("fundo"),gl=cv.getContext("webgl",{antialias:false,alpha:false});if(!gl){cv.remove();return}
+const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r,m;uniform float t,f;uniform vec3 c;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 u=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy*2.-r)/max(r.x,r.y)*1.25;p+=m*.12;
+for(float i=1.;i<5.;i++){p.x+=.55/i*cos(i*1.7*p.y+t+i);p.y+=.5/i*cos(i*1.3*p.x+t*.7);}
+float s=.5+.5*cos(p.x*1.6+p.y*1.9);float l=pow(s,3.2)*.75+pow(s,18.)*.45;
+vec3 k=vec3(.055)+c*l*.42*f;k+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.045;gl_FragColor=vec4(k,1.);}`));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return}gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),ur=U("r"),um=U("m"),ut=U("t"),uf=U("f"),uc=U("c");let px=0,py=0,qx=0,qy=0,ult=0,f=1;
+const tam=()=>{const k=innerWidth<700?.7:.6;cv.width=innerWidth*k;cv.height=innerHeight*k;gl.viewport(0,0,cv.width,cv.height)};tam();addEventListener("resize",()=>{tam();pinta(ult)});
+addEventListener("pointermove",e=>{px=e.clientX/innerWidth*2-1;py=1-e.clientY/innerHeight*2},{passive:true});
+const pinta=T=>{qx+=(px-qx)*.05;qy+=(py-qy)*.05;cor=cor.map((v,i)=>v+(quer[i]-v)*.06);f+=((scrollY<innerHeight*.9?1:.42)-f)*.05;gl.uniform2f(ur,cv.width,cv.height);gl.uniform2f(um,qx,qy);gl.uniform1f(ut,4+T*.00009);gl.uniform1f(uf,f);gl.uniform3fv(uc,cor);gl.drawArrays(gl.TRIANGLES,0,3)};
+if(still){pinta(0);return}
+const anda=T=>{requestAnimationFrame(anda);if(T-ult<32||pop.open||document.hidden)return;ult=T;pinta(T)};requestAnimationFrame(anda)})();
+route();
+}
+</script>
+</body>
+</html>
